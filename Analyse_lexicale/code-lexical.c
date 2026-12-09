@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
+#include <stdbool.h>
 #define MAX_STATES 1024
 #define MAX_TRANSITIONS 8192
 #define MAX_AFD 512
@@ -33,7 +33,7 @@ typedef struct {
 
 typedef struct {
     int count;
-    int next[MAX_AFD][ASCII];
+    int suiv[MAX_AFD][ASCII];
     int finalStates[MAX_AFD];
     unsigned char sets[MAX_AFD][MAX_STATES];
 } AFD;
@@ -337,4 +337,167 @@ void toPostfix(char *regex, char *result)
 
 Fragment regexToNFA(AFN *n, char *regex){
     
+}
+
+
+//detereminization
+
+
+static void epsilonTransition(const AFN *n,unsigned char *setOfStates){
+    int new_state;
+    do{new_state=0;
+        for(int i=0;i<n->nb_transition;i++){
+            Transition t=n->transitions[i];
+            if(t.symbol==EPSILON&&setOfStates[t.from]&&!setOfStates[t.to]){
+                setOfStates[t.to]=1;
+             new_state=1;
+            }
+        }
+    }while(new_state);} 
+
+
+    static void charsTransitions(const AFN *n,const unsigned char *set,int c,unsigned char *out){
+        for (int i = 0; i < MAX_STATES; i++) {
+          out[i] = 0;
+        }
+        for(int i=0;i<n->nb_transition;i++){
+            Transition t=n->transitions[i];
+            if(t.symbol==c&&set[t.from]){
+              out[t.to]=1;
+            }
+        
+        }
+    }
+
+
+    static int findSet(const AFD *d, const unsigned char *set) {
+
+    for (int i = 0; i < d->count; i++) {
+
+         bool found = true;
+
+        for (int j = 0; j < MAX_STATES; j++) {
+
+            if (d->sets[i][j] != set[j]) {   
+                found = false;
+            }
+        }
+
+        if (found) {
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+static int createStateAFD(const AFN *n, AFD *d, const unsigned char *set) {
+
+    if (d->count >= MAX_AFD) {
+        fprintf(stderr, "Exceeded the number of states\n");
+        exit(1);
+    }
+
+    int i = d->count++;
+
+   
+    for (int j = 0; j < MAX_STATES; j++) {
+        d->sets[i][j] = set[j];
+    }
+
+    d->finalStates[i] = -1;
+
+    for (int q = 0; q < n->nb_state; q++) {
+
+        if (set[q] && n->finalStates[q] >= 0 &&
+            (d->finalStates[i] < 0 ||
+             n->finalStates[q] < d->finalStates[i])) {
+
+            d->finalStates[i] = n->finalStates[q];
+        }
+    }
+
+    for (int c = 0; c < ASCII; c++) {
+        d->suiv[i][c] = -1;
+    }
+
+    return i;
+}
+
+
+
+void nfaToDFA(const AFN *n, int start, AFD *d) {
+
+    unsigned char set[MAX_STATES] = {0};
+    unsigned char out[MAX_STATES];
+
+    d->count = 0;
+
+    set[start] = 1;
+
+    epsilonTransition(n, set);
+
+    createStateAFD(n, d, set);
+
+    for (int i = 0; i < d->count; i++) {
+
+        for (int c = 0; c < ASCII; c++) {
+
+            charsTransitions(n, d->sets[i], c, out);
+
+            int nonvide = 0;
+
+            for (int q = 0; q < n->nb_state; q++) {
+
+                if (out[q]) {
+                    nonvide = 1;
+                }
+            }
+
+            if (nonvide == 0) {
+                continue;
+            }
+
+            epsilonTransition(n, out);
+
+            int j = findSet(d, out);
+
+            if (j == -1) {
+                j = createStateAFD(n, d, out);
+            }
+
+          
+            d->suiv[i][c] = j;
+        }
+    }
+}
+
+void displayDFA(const AFD *d) {
+
+    printf("AFD: %d states, initial D0\n", d->count);
+
+    for (int i = 0; i < d->count; i++) {
+
+        printf("D%d {", i);
+
+        for (int q = 0; q < MAX_STATES; q++) {
+            if (d->sets[i][q]) {
+                printf(" q%d", q);
+            }
+        }
+
+        printf(" }");
+
+        if (d->finalStates[i] >= 0) {
+            printf(" final=%s", rules[d->finalStates[i]].name);
+        }
+
+        puts("");
+
+        for (int c = 0; c < ASCII; c++) {
+            if (d->suiv[i][c] >= 0) {
+                printf("  %d -> D%d\n", c, d->suiv[i][c]);
+            }
+        }
+    }
 }
