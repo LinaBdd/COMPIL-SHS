@@ -69,6 +69,7 @@ typedef enum {
     FLOAT_CST,
     KW_TRUE,
     KW_FALSE,
+    END_MARKER,  /* # : end of input, added by the parser */
     T_COUNT
 } Terminal;
 
