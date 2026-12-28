@@ -2,14 +2,35 @@
 #include <stdio.h>
 #include "grammar.h"
 #include "first_follow.h"
-
+#include "table_m.h"
 
 /* 5. Grammar storage */
 Production productions[PRODUCTION_COUNT];
 
 NonTerminal startSymbol = program;/*axiome de debut*/
 
-
+const char *ntNames[NT_COUNT] = {
+    "program",
+    "item_list",
+    "decl",
+    "suite_var",
+    "type",
+    "devtype",
+    "stmt_list",
+    "block",
+    "stmt",
+    "if_stmt",
+    "suite_if",
+    "while_stmt",
+    "expr",
+    "suite_rel",
+    "op_rel",
+    "expr_add",
+    "expr_add_reste",
+    "expr_mul",
+    "expr_mul_reste",
+    "primaire"
+};
 /* 6. Initialize the grammar */
 void initializeGrammar(void)
 {
@@ -616,28 +637,7 @@ int main(void) {
 
     
     printSet("SUIVANT(program)", suivant[program]);
-    const char *ntNames[NT_COUNT] = {
-    "program",
-    "item_list",
-    "decl",
-    "suite_var",
-    "type",
-    "devtype",
-    "stmt_list",
-    "block",
-    "stmt",
-    "if_stmt",
-    "suite_if",
-    "while_stmt",
-    "expr",
-    "suite_rel",
-    "op_rel",
-    "expr_add",
-    "expr_add_reste",
-    "expr_mul",
-    "expr_mul_reste",
-    "primaire"
-};
+    
 
 for (int i = 0; i < NT_COUNT; i++) {
 
@@ -649,6 +649,11 @@ for (int i = 0; i < NT_COUNT; i++) {
 
     printSet("SUIVANT", suivant[i]);
 }
- 
+    initializeTable();
+    int conflicts = remplirTable();
+
+    printf("\n===== Table d'analyse =====\n");
+    printTable();
+    printf("\nConflicts: %d\n", conflicts);
     return 0;
 }
