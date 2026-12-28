@@ -1,0 +1,6 @@
+HOME Myhouse {
+  VAR t FLOAT;
+  IF (t < 15.00 THEN { TURN_ON(heater); }
+  t = 5 +;
+  PRINT(t)
+}

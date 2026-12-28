@@ -1,0 +1,9 @@
+HOME calcul {
+    VAR a : INTEGER = 1 + 2 * 3;
+    VAR b : INTEGER = (1 + 2) * 3;
+    VAR ok : BOOLEAN = a < b;
+    VAR t : FLOAT = 15.5;
+    a = a - 4 / 2 + b * (a + 1);
+    ok = TRUE;
+    ok = a >= 10;
+}

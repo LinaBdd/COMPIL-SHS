@@ -1,0 +1,6 @@
+*.exe
+*.o
+shs.tab.c
+shs.tab.h
+lex.yy.c
+testsnn/

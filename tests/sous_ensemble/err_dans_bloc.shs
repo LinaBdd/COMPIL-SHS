@@ -1,0 +1,9 @@
+HOME h {
+    VAR x : INTEGER = 0;
+    WHILE (x < 3) {
+        x = x + ;
+        x = x + 1;
+    }
+    IF x < 3 THEN { x = 0; }
+    PRINT(x);
+}

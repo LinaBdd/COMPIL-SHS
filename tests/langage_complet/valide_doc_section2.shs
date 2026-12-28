@@ -1,0 +1,13 @@
+HOME MyHouse {
+VAR temperature : FLOAT;
+SENSOR motion : MOTION;
+DEVICE lamp : LIGHT;
+READ(temperature);
+LISTEN(command); // Receive a voice command
+IF (temperature < 18) THEN {
+TURN_ON(lamp);
+}
+ELSE {
+TURN_OFF(lamp);
+}
+}

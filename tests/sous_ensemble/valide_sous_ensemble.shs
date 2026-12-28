@@ -1,0 +1,16 @@
+HOME MyHouse {
+    DEVICE heater : HEATER;
+    VAR temperature : FLOAT;
+    VAR count : INTEGER = 0;
+
+    temperature = 12.5;
+    IF (temperature < 15.5) THEN {
+        TURN_ON(heater);
+    } ELSE {
+        TURN_OFF(heater);
+    }
+    WHILE (count < 3) {
+        PRINT(count * 2 + 1);
+        count = count + 1;
+    }
+}

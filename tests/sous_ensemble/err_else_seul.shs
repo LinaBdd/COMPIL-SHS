@@ -1,0 +1,5 @@
+HOME h {
+    VAR x : INTEGER;
+    ELSE { x = 1; }
+    x = 2;
+}

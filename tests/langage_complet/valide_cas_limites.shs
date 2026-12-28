@@ -1,0 +1,14 @@
+HOME h {
+  VAR t : INTEGER[10];
+  CONST PI : FLOAT = 3.14;
+  x = -5;
+  y = 4 - -2;
+  ok = a < b AND NOT c == d OR e;
+  z = ((a + b) * (c - d)) / 2;
+  t[2] = t[1] + 1;
+  IF (a) THEN {
+    IF (b) THEN { x = 1; } ELSE { x = 2; }
+  } ELSE {
+    WHILE (n > 0) { n = n - 1; }
+  }
+}

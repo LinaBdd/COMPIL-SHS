@@ -1,0 +1,6 @@
+HOME h {
+    VAR x : INTEGER;
+    x = ;
+    x = 1 + ;
+    PRINT(x);
+}

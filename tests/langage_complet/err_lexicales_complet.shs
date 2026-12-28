@@ -1,0 +1,4 @@
+HOME Myhouse {
+  VAR x : INTEGER;
+  x = 5. + 3abc + 999 @ ;
+}

@@ -1,0 +1,19 @@
+HOME maison {
+    DEVICE lampe : LIGHT;
+    DEVICE chauffage : HEATER;
+    VAR t : INTEGER = 20;
+    IF (t < 18) THEN {
+        TURN_ON(chauffage);
+        IF (t < 10) THEN {
+            PRINT(t);
+        } ELSE {
+            TURN_OFF(lampe);
+        }
+    }
+    WHILE (t < 25) {
+        t = t + 1;
+        WHILE (t == 22) {
+            t = t + 1;
+        }
+    }
+}

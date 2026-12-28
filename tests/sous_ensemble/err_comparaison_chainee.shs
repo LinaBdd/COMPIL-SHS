@@ -1,0 +1,6 @@
+HOME h {
+    VAR a : INTEGER;
+    VAR b : INTEGER;
+    VAR c : BOOLEAN;
+    c = a < b < 3;
+}

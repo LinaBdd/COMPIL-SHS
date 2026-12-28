@@ -1,0 +1,17 @@
+HOME Myhouse {
+  VAR temperature : FLOAT;
+  VAR n : INTEGER = 5;
+  VAR tab : INTEGER[10];
+  DEVICE heater : HEATER;
+  SENSOR cap : TEMPERATURE;
+  IF (temperature < 15.00 AND NOT n > 2) THEN {
+    TURN_ON(heater);
+  } ELSE {
+    TURN_OFF(heater);
+  }
+  WHILE (n > 0) {
+    tab[n] = n * 2 + 1;
+    n = n - 1;
+  }
+  PRINT("fin");
+}

@@ -1,0 +1,7 @@
+HOME h {
+    VAR x : INTEGER;
+    x = 3.;
+    x = 12abc;
+    x = 150;
+    x = 7 @ 2;
+}

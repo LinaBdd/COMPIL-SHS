@@ -1,0 +1,31 @@
+HOME SmartHouse { // Debut du programme
+  VAR room_number : INTEGER; // Variable entiere
+  VAR temperature : FLOAT; // Variable reelle
+  VAR is_occupied : BOOLEAN; // Variable booleenne
+  VAR room_name : STRING; // Variable chaine de caracteres
+VAR command : STRING; // Variable storing the voice command
+  CONST MAX_TEMPERATURE : FLOAT = 30.0; // Declaration d'une constante
+  VAR temperatures : FLOAT[7]; // Tableau de 7 valeurs reelles
+  DEVICE lamp : LIGHT; // Appareil d'eclairage
+  DEVICE heater : HEATER; // Appareil de chauffage
+  DEVICE air : AIR_CONDITIONER; // Climatisation
+  DEVICE door : DOOR; // Porte connectee
+  SENSOR motion : MOTION; // Capteur de mouvement
+  SENSOR temp : TEMPERATURE; // Capteur de temperature
+  SENSOR humidity : HUMIDITY; // Capteur d'humidite
+  READ(temperature); // Lecture d'une valeur
+  temperature = 22.5; // Affectation
+  PRINT(temperature); // Affichage d'une valeur
+  IF (temperature > 28) THEN { // Condition
+  TURN_ON(air); // Allumer la climatisation
+  } ELSE {
+  TURN_OFF(air); // Eteindre la climatisation
+  }
+  WHILE (temperature > MAX_TEMPERATURE) { // Boucle conditionnelle
+  PRINT("High temperature detected"); // Affichage d'un message
+  temperature = temperature - 1; // Modification de la valeur
+  }
+  TURN_ON(lamp); // Allumer un appareil
+  TURN_OFF(heater); // Eteindre un appareil
+  SET(air, 22); // Modifier un parametre
+  }
