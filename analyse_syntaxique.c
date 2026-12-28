@@ -1,97 +1,7 @@
 
 #include <stdio.h>
-
-#define PRODUCTION_COUNT 49
-#define MAX_MDP_LENGTH 7 
-
-/* 1. Non-terminals */
-typedef enum {
-    program,
-    item_list,
-    decl,
-    suite_var,
-    type,
-    devtype,
-    stmt_list,
-    block,
-    stmt,
-    if_stmt,
-    suite_if,
-    while_stmt,
-    expr,
-    suite_rel,
-    op_rel,
-    expr_add,
-    expr_add_reste,
-    expr_mul,
-    expr_mul_reste,
-    primaire,
-    NT_COUNT
-} NonTerminal;
-
-
-/* 2. Terminals */
-typedef enum {
-    KW_HOME,
-    ID,
-    LBRACE,
-    RBRACE,
-    KW_VAR,
-    COLON,
-    KW_DEVICE,
-    SEMI,
-    ASSIGN,
-    KW_INTEGER,
-    KW_FLOAT,
-    KW_BOOLEAN,
-    KW_LIGHT,
-    KW_HEATER,
-    KW_PRINT,
-    LPAREN,
-    RPAREN,
-    KW_TURN_ON,
-    KW_TURN_OFF,
-    KW_IF,
-    KW_THEN,
-    KW_ELSE,
-    KW_WHILE,
-    EQ,
-    NEQ,
-    LT,
-    GT,
-    LE,
-    GE,
-    PLUS,
-    MINUS,
-    MUL,
-    DIV,
-    INT_CST,
-    FLOAT_CST,
-    KW_TRUE,
-    KW_FALSE,
-    END_MARKER,  /* # : end of input, added by the parser */
-    T_COUNT
-} Terminal;
-
-
-/* 3. Symbol representation */
-typedef enum {
-    TERMINAL,
-    NON_TERMINAL
-} SymbolType;
-
-typedef struct {
-    SymbolType type;
-    int id;
-} Symbol;
-
-
-/* 4. Production representation */
-typedef struct {
-    NonTerminal left;
-    Symbol right[MAX_MDP_LENGTH];
-    int length;
-} Production;
+#include "grammar.h"
+#include "first_follow.h"
 
 
 /* 5. Grammar storage */
@@ -692,11 +602,53 @@ int verifyGrammar(void)
 }
 
 
-int main(void)
-{
+int main(void) {
+
     initializeGrammar();
 
-    verifyGrammar();
+    if (!verifyGrammar()) {
+        return 1;
+    }
 
+    computeNullable();
+    computeFirst();
+    computeFollow();
+
+    
+    printSet("SUIVANT(program)", suivant[program]);
+    const char *ntNames[NT_COUNT] = {
+    "program",
+    "item_list",
+    "decl",
+    "suite_var",
+    "type",
+    "devtype",
+    "stmt_list",
+    "block",
+    "stmt",
+    "if_stmt",
+    "suite_if",
+    "while_stmt",
+    "expr",
+    "suite_rel",
+    "op_rel",
+    "expr_add",
+    "expr_add_reste",
+    "expr_mul",
+    "expr_mul_reste",
+    "primaire"
+};
+
+for (int i = 0; i < NT_COUNT; i++) {
+
+    printf("\n--- %s ---\n", ntNames[i]);
+
+    printf("Nullable = %d\n", nullable[i]);
+
+    printSet("DEBUT", debut[i]);
+
+    printSet("SUIVANT", suivant[i]);
+}
+ 
     return 0;
 }
